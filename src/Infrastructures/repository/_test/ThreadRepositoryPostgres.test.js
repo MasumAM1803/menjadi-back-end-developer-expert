@@ -8,6 +8,7 @@ const UsersTableTestHelper = require('../../../../tests/UsersTableTestHelper');
 describe('ThreadRepositoryPostgres', () => {
   afterEach(async () => {
     await ThreadsTableTestHelper.cleanTable();
+    await UsersTableTestHelper.cleanTable();
   });
 
   afterAll(async () => {
