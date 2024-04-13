@@ -1,6 +1,6 @@
-// const NotFoundError = require('../../Commons/exceptions/NotFoundError');
 const ThreadRepository = require('../../Domains/threads/ThreadRepository');
 const AddedThread = require('../../Domains/threads/entities/AddedThread');
+const NotFoundError = require('../../Commons/exceptions/NotFoundError');
 
 class ThreadRepositoryPostgres extends ThreadRepository {
   constructor(pool, idGenerator) {
@@ -29,18 +29,18 @@ class ThreadRepositoryPostgres extends ThreadRepository {
     // return new AddedThread({ ...result.rows[0] });
   }
 
-  // async checkAvailabilityThread(threadId) {
-  //   const query = {
-  //     text: 'SELECT * FROM threads WHERE id = $1',
-  //     values: [threadId],
-  //   };
+  async checkAvailabilityThread(id) {
+    const query = {
+      text: 'SELECT * FROM threads WHERE id = $1',
+      values: [id],
+    };
 
-  //   const result = await this._pool.query(query);
+    const result = await this._pool.query(query);
 
-  //   if (result.rows.length === 0) {
-  //     throw new NotFoundError('thread tidak ditemukan di database');
-  //   }
-  // }
+    if (result.rows.length === 0) {
+      throw new NotFoundError('thread tidak ditemukan di database');
+    }
+  }
 
   // async getThreadById(threadId) {
   //   const query = {

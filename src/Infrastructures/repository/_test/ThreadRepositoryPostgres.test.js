@@ -3,6 +3,7 @@ const pool = require('../../database/postgres/pool');
 const NewThread = require('../../../Domains/threads/entities/NewThread');
 const AddedThread = require('../../../Domains/threads/entities/AddedThread');
 const ThreadRepositoryPostgres = require('../ThreadRepositoryPostgres');
+const UsersTableTestHelper = require('../../../../tests/UsersTableTestHelper');
 
 describe('ThreadRepositoryPostgres', () => {
   afterEach(async () => {
@@ -15,6 +16,8 @@ describe('ThreadRepositoryPostgres', () => {
 
   describe('addThread function', () => {
     it('should persist new thread and return added thread correctly', async () => {
+      await UsersTableTestHelper.addUser({ id: 'user-123', username: 'admin' });
+
       // Arrange
       const newThread = new NewThread({
         title: 'lorem ipsum',
@@ -26,11 +29,11 @@ describe('ThreadRepositoryPostgres', () => {
 
       // Action
       const addedThread = await threadRepositoryPostgres.addThread(newThread);
-      const thread = await ThreadsTableTestHelper.findThreadsById('thread-1234');
+      const thread = await ThreadsTableTestHelper.findThreadsById('thread-123');
 
       // Assert
       expect(addedThread).toStrictEqual(new AddedThread({
-        id: 'thread-1234',
+        id: 'thread-123',
         title: 'lorem ipsum',
         owner: 'user-123',
       }));

@@ -1,7 +1,7 @@
 /* istanbul ignore file */
 const pool = require('../src/Infrastructures/database/postgres/pool');
 
-const UsersTableTestHelper = {
+const ThreadsTableTestHelper = {
   async addThread({
     id = 'thread-123', title = 'lorem ipsum', body = 'lorem ipsum do equas', owner = 'user-123',
   }) {
@@ -28,4 +28,4 @@ const UsersTableTestHelper = {
   },
 };
 
-module.exports = UsersTableTestHelper;
+module.exports = ThreadsTableTestHelper;
