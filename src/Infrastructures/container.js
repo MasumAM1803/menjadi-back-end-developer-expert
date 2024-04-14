@@ -26,9 +26,9 @@ const AuthenticationRepositoryPostgres = require('./repository/AuthenticationRep
 const LogoutUserUseCase = require('../Applications/use_case/LogoutUserUseCase');
 const RefreshAuthenticationUseCase = require('../Applications/use_case/RefreshAuthenticationUseCase');
 const AddThreadUseCase = require('../Applications/use_case/threads/AddThreadUseCase');
+const GetThreadUseCase = require('../Applications/use_case/threads/GetThreadUseCase');
 const AddCommentUseCase = require('../Applications/use_case/comments/AddCommentUseCase');
 const DeleteCommentUseCase = require('../Applications/use_case/comments/DeleteCommentUseCase');
-// const GetThreadUseCase = require('../Applications/use_case/threads/GetThreadUseCase');
 
 const ThreadRepository = require('../Domains/threads/ThreadRepository');
 const CommentRepository = require('../Domains/comments/CommentRepository');
@@ -235,23 +235,23 @@ container.register([
       ],
     },
   },
-  // {
-  //   key: GetThreadUseCase.name,
-  //   Class: GetThreadUseCase,
-  //   parameter: {
-  //     injectType: 'destructuring',
-  //     dependencies: [
-  //       {
-  //         name: 'commentRepository',
-  //         internal: CommentRepository.name,
-  //       },
-  //       {
-  //         name: 'threadRepository',
-  //         internal: ThreadRepository.name,
-  //       },
-  //     ],
-  //   },
-  // },
+  {
+    key: GetThreadUseCase.name,
+    Class: GetThreadUseCase,
+    parameter: {
+      injectType: 'destructuring',
+      dependencies: [
+        {
+          name: 'threadRepository',
+          internal: ThreadRepository.name,
+        },
+        {
+          name: 'commentRepository',
+          internal: CommentRepository.name,
+        },
+      ],
+    },
+  },
 ]);
 
 module.exports = container;

@@ -25,8 +25,6 @@ class ThreadRepositoryPostgres extends ThreadRepository {
       title: result.rows[0].title,
       owner: result.rows[0].owner,
     });
-
-    // return new AddedThread({ ...result.rows[0] });
   }
 
   async checkAvailabilityThread(id) {
@@ -42,22 +40,20 @@ class ThreadRepositoryPostgres extends ThreadRepository {
     }
   }
 
-  // async getThreadById(threadId) {
-  //   const query = {
-  //     text: 'SELECT * FROM threads WHERE id = $1',
-  //     values: [threadId],
-  //   };
+  async getThreadById(id) {
+    const query = {
+      text: 'SELECT t.id, t.title, t.body, t.created_at AS date, u.username FROM threads AS t LEFT JOIN users AS u ON u.id = t.owner WHERE t.id = $1',
+      values: [id],
+    };
 
-  //   const result = await this._pool.query(query);
+    const result = await this._pool.query(query);
 
-  //   if (!result.rowCount) {
-  //     throw new NotFoundError('thread not found');
-  //   }
+    if (!result.rowCount) {
+      throw new NotFoundError('thread not found');
+    }
 
-  //   const thread = result.rows[0];
-
-  //   return thread;
-  // }
+    return result.rows[0];
+  }
 }
 
 module.exports = ThreadRepositoryPostgres;

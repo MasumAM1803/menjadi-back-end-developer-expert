@@ -7,14 +7,11 @@ const routes = (handler) => ([
       auth: 'forumapi_jwt',
     },
   },
-  // {
-  //   method: 'GET',
-  //   path: '/threads/{threadId}',
-  //   handler: handler.getThreadDetailsHandler,
-  //   options: {
-  //     auth: 'forumapi_jwt',
-  //   },
-  // },
+  {
+    method: 'GET',
+    path: '/threads/{threadId}',
+    handler: handler.getThreadHandler,
+  },
 ]);
 
 module.exports = routes;

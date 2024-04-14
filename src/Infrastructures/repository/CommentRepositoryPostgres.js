@@ -62,6 +62,17 @@ class CommentRepositoryPostgres extends CommentRepository {
 
     await this._pool.query(query);
   }
+
+  async getCommentById(id) {
+    const query = {
+      text: 'SELECT c.id, c.created_at AS date, c.content, c.is_deleted, u.username FROM comments AS c LEFT JOIN users AS u ON u.id = c.owner WHERE c.thread_id = $1 ORDER BY c.created_at ASC',
+      values: [id],
+    };
+
+    const { rows } = await this._pool.query(query);
+
+    return rows;
+  }
 }
 
 module.exports = CommentRepositoryPostgres;

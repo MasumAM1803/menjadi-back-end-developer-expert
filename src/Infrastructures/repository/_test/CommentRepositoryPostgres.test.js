@@ -8,6 +8,7 @@ const UsersTableTestHelper = require('../../../../tests/UsersTableTestHelper');
 const NotFoundError = require('../../../Commons/exceptions/NotFoundError');
 const UserRepositoryPostgres = require('../UserRepositoryPostgres');
 const AuthorizationError = require('../../../Commons/exceptions/AuthorizationError');
+const ThreadRepositoryPostgres = require('../ThreadRepositoryPostgres');
 
 describe('CommentRepositoryPostgres', () => {
   afterEach(async () => {
@@ -22,7 +23,7 @@ describe('CommentRepositoryPostgres', () => {
 
   describe('addComment function', () => {
     it('should persist new comment and return added comment correctly', async () => {
-      await UsersTableTestHelper.addUser({ id: 'user-123', username: 'admin' });
+      await UsersTableTestHelper.addUser({ id: 'user-123', username: 'abdul123' });
       await ThreadsTableTestHelper.addThread({ id: 'thread-123', body: 'lorem ipsum', owner: 'user-123' });
 
       // Arrange
@@ -111,7 +112,7 @@ describe('CommentRepositoryPostgres', () => {
   describe('deleteComment function', () => {
     it('should soft delete comment from database', async () => {
       // Arrange
-      const commentRepositoryPostgres = new CommentRepositoryPostgres(pool, {});
+      const commentRepository = new CommentRepositoryPostgres(pool, {});
       const owner = 'user-123';
       const threadId = 'user-123';
       await UsersTableTestHelper.addUser({ id: owner, username: 'abdul123' });
@@ -121,11 +122,34 @@ describe('CommentRepositoryPostgres', () => {
       });
 
       // Action
-      await commentRepositoryPostgres.deleteComment('comment-123');
+      await commentRepository.deleteComment('comment-123');
       const comment = await CommentsTableTestHelper.checkCommentIsDeletedById('comment-123');
 
       // Assert
       expect(comment).toEqual(true);
+    });
+  });
+
+  describe('getCommentById function', () => {
+    it('should get comment by id', async () => {
+      // Arrange
+      const commentRepository = new CommentRepositoryPostgres(pool, {});
+      await UsersTableTestHelper.addUser({ id: 'user-123', username: 'abdul123' });
+      await ThreadsTableTestHelper.addThread({
+        id: 'thread-123', title: 'lorem ipsum', body: 'lorem ipsum do equas', owner: 'user-123',
+      });
+      await CommentsTableTestHelper.addComment({
+        id: 'comment-123', content: 'lorem ipsum', threadId: 'thread-123', owner: 'user-123',
+      });
+      // Action
+      const comments = await commentRepository.getCommentById('thread-123');
+
+      // Assert
+      expect(Array.isArray(comments)).toBe(true);
+      expect(comments[0].id).toEqual('comment-123');
+      expect(comments[0].content).toEqual('lorem ipsum');
+      expect(comments[0].username).toEqual('abdul123');
+      expect(comments[0].date).toBeDefined();
     });
   });
 });
